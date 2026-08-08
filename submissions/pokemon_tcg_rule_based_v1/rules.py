@@ -8,6 +8,8 @@ BASIC_PSYCHIC = 5
 MIST_ENERGY = 11
 ENRICHING_ENERGY = 13
 SPIKY_ENERGY = 14
+TEAM_ROCKETS_ENERGY = 15
+PRISM_ENERGY = 16
 GROW_GRASS_ENERGY = 18
 TELEPATH_PSYCHIC = 19
 ROCK_FIGHTING_ENERGY = 20
@@ -16,6 +18,8 @@ FEZANDIPITI_EX = 140
 DUNSPARCE = 305
 CRUSTLE = 345
 SHAYMIN = 343
+TEAM_ROCKETS_ARTICUNO = 414
+TEAM_ROCKETS_MEWTWO_EX = 431
 ABRA = 741
 KADABRA = 742
 ALAKAZAM = 743
@@ -35,6 +39,8 @@ MEGA_STARMIE_EX = 1031
 KADABRA_ATTACK_DAMAGE = 30
 
 CORE_TARGET_PRIORITY = {
+    TEAM_ROCKETS_MEWTWO_EX: 620,
+    TEAM_ROCKETS_ARTICUNO: 540,
     ALAKAZAM: 500,
     FEZANDIPITI_EX: 450,
     MEGA_STARMIE_EX: 440,
@@ -44,11 +50,53 @@ CORE_TARGET_PRIORITY = {
     381: 400,  # Cynthia's Garchomp ex
 }
 
-KNOWN_EX = {FEZANDIPITI_EX, MEGA_STARMIE_EX, 190, 648, 756, 381}
+KNOWN_EX = {FEZANDIPITI_EX, TEAM_ROCKETS_MEWTWO_EX, MEGA_STARMIE_EX, 190, 648, 756, 381}
 SPECIAL_ENERGIES = {9, 10, MIST_ENERGY, 12, ENRICHING_ENERGY, SPIKY_ENERGY, 15, 16, 17, GROW_GRASS_ENERGY, TELEPATH_PSYCHIC, ROCK_FIGHTING_ENERGY}
 ALAKAZAM_LINE = {ABRA, KADABRA, ALAKAZAM}
 ALAKAZAM_ATTACK_ENERGIES = {BASIC_PSYCHIC, TELEPATH_PSYCHIC}
+OWN_ENERGIES = {BASIC_PSYCHIC, ENRICHING_ENERGY, TELEPATH_PSYCHIC}
+OWN_POKEMON = {DUDUNSPARCE, FEZANDIPITI_EX, DUNSPARCE, SHAYMIN, ABRA, KADABRA, ALAKAZAM}
+OWN_EVOLUTION_POKEMON = {DUDUNSPARCE, KADABRA, ALAKAZAM}
+POKE_PAD_TARGETS = OWN_POKEMON - {FEZANDIPITI_EX}
+POFFIN_TARGETS = {DUNSPARCE, ABRA}
+OWN_DECK_CARD_COUNTS = {
+    BASIC_PSYCHIC: 2,
+    ENRICHING_ENERGY: 1,
+    TELEPATH_PSYCHIC: 4,
+    DUDUNSPARCE: 2,
+    FEZANDIPITI_EX: 1,
+    DUNSPARCE: 3,
+    SHAYMIN: 1,
+    ABRA: 4,
+    KADABRA: 4,
+    ALAKAZAM: 4,
+}
 EFFECT_SHIELD_ENERGIES = {MIST_ENERGY}
+TEAM_ROCKET_BASIC_POKEMON = {
+    24, 399, 400, 407, 408, TEAM_ROCKETS_ARTICUNO, 425, 426, 429,
+    TEAM_ROCKETS_MEWTWO_EX, 432, 433, 434, 440, 448, 450, 453, 456,
+    459, 461, 463, 464, 468, 470, 473, 873, 881,
+}
+TEAM_ROCKET_POKEMON = TEAM_ROCKET_BASIC_POKEMON | {
+    401, 409, 427, 428, 430, 435, 436, 441, 442, 449, 451, 452,
+    454, 455, 457, 458, 460, 462, 469, 471, 474, 475, 874, 882, 891,
+}
+REGULAR_ATTACK_REQUIREMENTS = {
+    ABRA: 1,
+    KADABRA: 1,
+    DUNSPARCE: 2,
+    SHAYMIN: 2,
+    DUDUNSPARCE: 3,
+    FEZANDIPITI_EX: 3,
+}
+REGULAR_ATTACK_DAMAGE = {
+    ABRA: 10,
+    KADABRA: 30,
+    DUNSPARCE: 20,
+    SHAYMIN: 30,
+    DUDUNSPARCE: 90,
+    FEZANDIPITI_EX: 100,
+}
 BENCH_DAMAGE_THREATS = {MEGA_STARMIE_EX}
 TERA_POKEMON = {
     30,
@@ -87,7 +135,9 @@ TERA_POKEMON = {
 _RECENT_KO_TURN_BY_PLAYER: dict[int, int] = {}
 
 ENERGY_DISCARD_PRIORITY = {
+    TEAM_ROCKETS_ENERGY: 0,
     MIST_ENERGY: 10,
+    PRISM_ENERGY: 20,
     SPIKY_ENERGY: 30,
     GROW_GRASS_ENERGY: 45,
     ROCK_FIGHTING_ENERGY: 50,
@@ -106,6 +156,9 @@ RETREAT_COST = {
 }
 
 OPPONENT_RETREAT_COST = {
+    DUDUNSPARCE: 3,
+    TEAM_ROCKETS_ARTICUNO: 1,
+    TEAM_ROCKETS_MEWTWO_EX: 3,
     117: 1,  # Cornerstone Mask Ogerpon ex
     190: 2,  # Archaludon ex
     344: 2,  # Dwebble
@@ -366,6 +419,8 @@ def score_play(obs: Any, card_id: int | None) -> int:
             return 1360 if preserve_hand else 1240
         return 420 if preserve_hand else 980
     if card_id == BUDDY_BUDDY_POFFIN:
+        if not has_possible_poffin_target(obs):
+            return -140
         if preserve_hand:
             return 360 if needs_poffin_targets(obs) else 300
         if low_deck <= safe_floor:
@@ -378,6 +433,8 @@ def score_play(obs: Any, card_id: int | None) -> int:
             return 1180 if bench_space >= 2 else 940
         return score_compression_play(obs, 680)
     if card_id == POKE_PAD:
+        if not has_possible_deck_card(obs, POKE_PAD_TARGETS) or search_failed_recently(obs, POKE_PAD):
+            return -140
         if low_deck <= safe_floor:
             return -140
         if preserve_hand:
@@ -388,6 +445,8 @@ def score_play(obs: Any, card_id: int | None) -> int:
     if card_id == DAWN:
         if supporter_played:
             return -50
+        if not has_possible_deck_card(obs, OWN_POKEMON):
+            return -140
         if low_deck <= safe_floor:
             return -140
         if preserve_hand and low_deck <= safe_floor + 3:
@@ -400,6 +459,8 @@ def score_play(obs: Any, card_id: int | None) -> int:
     if card_id == HILDA:
         if supporter_played:
             return -50
+        if not has_possible_deck_card(obs, OWN_EVOLUTION_POKEMON) or not has_possible_deck_card(obs, OWN_ENERGIES):
+            return -140
         if energy_shortage and not hand_has_attack_energy:
             return 1260 if low_deck > safe_floor else 520
         if low_deck <= safe_floor:
@@ -430,10 +491,14 @@ def score_play(obs: Any, card_id: int | None) -> int:
         if supporter_played:
             return -50
         if opponent and getattr(opponent, "bench", []):
+            if has_team_rocket_power_break_boss_target(obs):
+                return 1460
             if own_prizes_left(obs) <= 1 and has_kadabra_boss_ko_target(obs):
                 return 1260
             if has_boss_trap_target(obs):
-                return 1060 if not preserve_hand else 620
+                if preserve_hand:
+                    return 620
+                return 1060 if active_alakazam_can_attack(obs) else 820
             if not active_alakazam_can_attack(obs):
                 return 110
             if has_high_value_boss_target(obs):
@@ -452,7 +517,11 @@ def score_play(obs: Any, card_id: int | None) -> int:
             recovery_score += 520
         if energy_shortage and board_has_discard(obs, {BASIC_PSYCHIC}):
             recovery_score = max(recovery_score, 1180)
+        if card_id == SACRED_ASH and low_deck == 0 and discard_pokemon_count(obs) > 0:
+            return 2200
         if preserve_hand:
+            if card_id == SACRED_ASH and low_deck <= safe_floor + 2 and discard_pokemon_count(obs) > 0:
+                return min(recovery_score, 1600)
             if own_pokemon_was_knocked_out_recently(obs) and discard_has_alakazam_line(obs):
                 return min(recovery_score, 760)
             return min(recovery_score, 420 if discard_has_alakazam_line(obs) else 360)
@@ -460,11 +529,13 @@ def score_play(obs: Any, card_id: int | None) -> int:
     if card_id == FEZANDIPITI_EX:
         if not bench_space:
             return 20
+        if team_rocket_lock_present(obs):
+            return 1360
         if own_pokemon_was_knocked_out_recently(obs):
             return 1180 if low_deck > safe_floor else 620
         if preserve_hand:
-            return 120
-        return 70
+            return 40
+        return -80
     if card_id == ABRA:
         if preserve_hand:
             return 220
@@ -492,39 +563,52 @@ def score_attach(obs: Any, option: Any, card_id: int | None) -> int:
     target_energies = attached_energy_count(target)
     bench_space = available_bench_space(obs, board_mine(obs))
 
+    # Repelling Veil turns Powerful Hand off against Basic Team Rocket
+    # Pokémon. Build a conventional-damage out without changing the deck.
+    if team_rocket_lock_present(obs) and target_id in (FEZANDIPITI_EX, DUDUNSPARCE):
+        required = REGULAR_ATTACK_REQUIREMENTS[target_id]
+        if target_energies >= required:
+            return -120
+        if card_id == ENRICHING_ENERGY and not can_draw_safely(obs, 4):
+            return -180
+        urgency = 1700 if target_energies == required - 1 else 1440
+        if target_id == DUDUNSPARCE:
+            urgency -= 180
+        return urgency
+
     # The Alakazam line only needs 1 Psychic-providing Energy per Pokemon.
-    # Extra Energy is wasted, and Colorless-only Energy does not enable Powerful Hand.
+    # Colorless-only Energy must not block a later Psychic attachment.
     if target_id in ALAKAZAM_LINE:
-        if target_energies >= 1:
+        if has_attack_energy(target):
             return -120
         if card_id == ENRICHING_ENERGY:
-            return 1180 if should_attach_enriching_to_alakazam_line(obs, option) else -180
+            return -180
         if card_id not in ALAKAZAM_ATTACK_ENERGIES:
             return -80
         if target_id == ALAKAZAM and target == active_pokemon(obs, board_mine(obs)):
+            if team_rocket_lock_present(obs) and opponent_active_has_attack_effect_shield(obs):
+                return 620
             return 1700
 
     if card_id == ENRICHING_ENERGY:
+        if not can_draw_safely(obs, 4):
+            return -180
         if target_id == DUDUNSPARCE:
-            if own_deck_count(obs) <= 4:
-                return -120
             return 1320 if target_energies == 0 else 760
         if target_id == DUNSPARCE and target_energies == 0 and count_hand(obs, DUDUNSPARCE):
-            return 1120 if can_draw_safely(obs, 4) else 180
-        if not can_draw_safely(obs, 4):
-            return -120
+            return 1120
     if should_preserve_hand_for_alakazam(obs):
         return 260
     if card_id == TELEPATH_PSYCHIC:
         if target_id in (ABRA, KADABRA, ALAKAZAM):
             return 1180 if bench_space else 1050
-        return 420
+        return -120
     if card_id == BASIC_PSYCHIC:
         if target_id == ALAKAZAM:
             return 1080
         if target_id in (KADABRA, ABRA):
             return 1040 if target_energies == 0 else 840
-        return 380
+        return -100
     if card_id == ENRICHING_ENERGY:
         # Draw before exact search is usually better when the target is not urgent.
         return 940 if target_energies == 0 else 520
@@ -560,6 +644,8 @@ def score_ability_action(obs: Any, option: Any) -> int:
     ability_id = getattr(ability_user, "id", None)
     deck_count = own_deck_count(obs)
     if ability_id == DUDUNSPARCE:
+        if team_rocket_lock_present(obs) and attached_energy_count(ability_user) > 0:
+            return -140
         if deck_count <= 0:
             return -140
         if run_away_draw_supports_kadabra_ko(obs, option):
@@ -592,6 +678,10 @@ def score_attack_action(obs: Any, option: Any) -> int:
         if opponent_active_has_attack_effect_shield(obs):
             return -120
         return 900 + min(12, own_hand_count(obs)) * 70
+    if active_id == FEZANDIPITI_EX and team_rocket_lock_present(obs):
+        return 1660
+    if opponent_active_has_attack_effect_shield(obs) and regular_attacker_is_ready(active):
+        return 1280
     if active_id == FEZANDIPITI_EX and getattr(active_pokemon(obs, 1 - board_mine(obs)), "id", None) == CRUSTLE:
         return 40
     if active_id in (KADABRA, DUDUNSPARCE):
@@ -602,21 +692,45 @@ def score_attack_action(obs: Any, option: Any) -> int:
 def score_retreat(obs: Any) -> int:
     mine = board_mine(obs)
     active = active_pokemon(obs, mine)
-    if getattr(active, "id", None) == ALAKAZAM and opponent_active_has_attack_effect_shield(obs):
-        if any(getattr(p, "id", None) == KADABRA and has_attack_energy(p) for p in bench_pokemon(obs, mine)):
+    active_id = getattr(active, "id", None)
+    bench = bench_pokemon(obs, mine)
+
+    if active_id == ALAKAZAM and opponent_active_has_attack_effect_shield(obs):
+        if any(regular_attacker_is_ready(p) for p in bench):
             return 1250
-    if getattr(active, "id", None) == ALAKAZAM and not has_attack_energy(active):
-        if any(getattr(p, "id", None) == ALAKAZAM and has_attack_energy(p) for p in bench_pokemon(obs, mine)):
+    if active_id == ALAKAZAM and not has_attack_energy(active):
+        if any(getattr(p, "id", None) == ALAKAZAM and has_attack_energy(p) for p in bench):
             return 980
-        return 120
-    if getattr(active, "id", None) in (DUNSPARCE, SHAYMIN, FEZANDIPITI_EX):
-        if any(getattr(p, "id", None) == ALAKAZAM and has_attack_energy(p) for p in bench_pokemon(obs, mine)):
-            return 940
-        if any(getattr(p, "id", None) == ALAKAZAM for p in bench_pokemon(obs, mine)):
-            return 820
-        if any(getattr(p, "id", None) == KADABRA for p in bench_pokemon(obs, mine)):
-            return 500
-    return 90
+        if any(getattr(p, "id", None) == KADABRA and has_attack_energy(p) for p in bench):
+            return 900
+
+    active_is_ready_attacker = active_id in (KADABRA, ALAKAZAM) and has_attack_energy(active)
+    if not active_is_ready_attacker:
+        if any(getattr(p, "id", None) == ALAKAZAM and has_attack_energy(p) for p in bench):
+            return 1200
+        if any(getattr(p, "id", None) == KADABRA and has_attack_energy(p) for p in bench):
+            return 920
+
+    if not active_is_ready_attacker and energy_attach_available(obs) and hand_has_attack_energy(obs):
+        if any(getattr(p, "id", None) == ALAKAZAM for p in bench):
+            return 1050
+        if any(getattr(p, "id", None) == KADABRA for p in bench):
+            return 880
+
+    # On the opening turns, spending Abra's attached Energy to establish a
+    # Dunsparce pivot is intentional. Never retreat into another Abra, though.
+    if active_id == ABRA and should_use_dunsparce_line_as_early_pivot(obs):
+        if any(getattr(p, "id", None) == DUNSPARCE for p in bench):
+            return 720
+
+    player = player_state(obs, mine)
+    if player is not None and any(
+        bool(getattr(player, condition, False))
+        for condition in ("poisoned", "burned", "confused")
+    ):
+        return 600
+
+    return -120
 
 
 def search_priorities(obs: Any) -> dict[int, int]:
@@ -643,6 +757,10 @@ def search_priorities(obs: Any) -> dict[int, int]:
         priorities.update({ALAKAZAM: 1120, KADABRA: 1080, TELEPATH_PSYCHIC: 1000, BASIC_PSYCHIC: 850, ENRICHING_ENERGY: 700})
         if psychic_energy_shortage(obs):
             priorities.update({TELEPATH_PSYCHIC: 1300, BASIC_PSYCHIC: 1280})
+
+    if team_rocket_lock_present(obs):
+        priorities[FEZANDIPITI_EX] = 1520
+        priorities[ENHANCED_HAMMER] = 1460
 
     if count_in_play(obs, mine, ABRA) == 0:
         priorities[ABRA] = priorities.get(ABRA, 0) + 500
@@ -727,6 +845,22 @@ def discard_value(obs: Any, option: Any) -> int:
         cid = option_energy_card_id(obs, option)
         return ENERGY_DISCARD_PRIORITY.get(cid, 300)
     cid = option_card_id(obs, option)
+    if team_rocket_lock_present(obs):
+        if cid == FEZANDIPITI_EX:
+            return 1200
+        if cid == ENHANCED_HAMMER:
+            return 1080
+        if cid in OWN_ENERGIES and any(
+            getattr(pokemon, "id", None) == FEZANDIPITI_EX
+            and attached_energy_count(pokemon) < REGULAR_ATTACK_REQUIREMENTS[FEZANDIPITI_EX]
+            for pokemon in all_own_pokemon(obs)
+        ):
+            return 960
+    if cid == SACRED_ASH and (
+        own_deck_count(obs) <= deck_safety_floor(obs) + 8
+        or discard_pokemon_count(obs) >= 3
+    ):
+        return 960
     return DISCARD_PRIORITY.get(cid, SEARCH_PRIORITY.get(cid, 300))
 
 
@@ -742,6 +876,23 @@ def choose_targets(obs: Any, min_count: int, max_count: int) -> list[int]:
         score = 0
         if player_index == 1 - board_mine(obs):
             score += 1000
+            if getattr(active_pokemon(obs, board_mine(obs)), "id", None) == FEZANDIPITI_EX:
+                remaining_hp = int(hp or 999)
+                target_is_active = enum_value(getattr(option, "area", None)) == AREA_ACTIVE
+                expected_damage = 200 if target_is_active and target_id == TEAM_ROCKETS_MEWTWO_EX else 100
+                if remaining_hp <= expected_damage:
+                    if target_id == TEAM_ROCKETS_ARTICUNO:
+                        score += 4400
+                    elif target_id == TEAM_ROCKETS_MEWTWO_EX:
+                        score += 4200
+                    elif target_id in TEAM_ROCKET_POKEMON:
+                        score += 3800 if opponent_team_rocket_count(obs) <= 4 else 2700
+                    else:
+                        score += 2100
+                elif target_id == TEAM_ROCKETS_ARTICUNO:
+                    score += 1900
+                elif target_id in TEAM_ROCKET_POKEMON and remaining_hp <= 120:
+                    score += 1300
         if enum_value(getattr(option, "area", None)) == AREA_ACTIVE:
             score += 250
         score += CORE_TARGET_PRIORITY.get(target_id, 0)
@@ -772,8 +923,15 @@ def choose_switch_target(obs: Any, min_count: int, max_count: int) -> list[int]:
         pokemon = option_target_card_or_pokemon(obs, option)
         cid = getattr(pokemon, "id", None)
         score = 80
-        if attack_effect_shielded and cid == KADABRA and has_attack_energy(pokemon):
-            score = 1400
+        if attack_effect_shielded and regular_attacker_is_ready(pokemon):
+            score = {
+                FEZANDIPITI_EX: 1540,
+                DUDUNSPARCE: 1500,
+                KADABRA: 1420,
+                SHAYMIN: 1260,
+                DUNSPARCE: 1200,
+                ABRA: 980,
+            }.get(cid, 900)
         elif active_in_kadabra_range and cid == KADABRA and has_attack_energy(pokemon):
             score = 1480
         elif attack_effect_shielded and cid == ALAKAZAM:
@@ -1054,6 +1212,69 @@ def count_family_in_play(obs: Any, player_index: int) -> int:
     return sum(1 for pokemon in [active_pokemon(obs, player_index), *bench_pokemon(obs, player_index)] if getattr(pokemon, "id", None) in (ABRA, KADABRA, ALAKAZAM))
 
 
+def known_owned_card_count(obs: Any, wanted: int) -> int:
+    """Count visible copies outside our deck, including attached/evolution cards."""
+    mine = board_mine(obs)
+    player = player_state(obs, mine)
+    if player is None:
+        return 0
+
+    count = sum(
+        1
+        for card in [*(getattr(player, "hand", []) or []), *(getattr(player, "discard", []) or [])]
+        if card_id(card) == wanted
+    )
+    for pokemon in all_own_pokemon(obs):
+        if card_id(pokemon) == wanted:
+            count += 1
+        for attached in [
+            *(getattr(pokemon, "preEvolution", []) or []),
+            *(getattr(pokemon, "energyCards", []) or []),
+            *(getattr(pokemon, "tools", []) or []),
+        ]:
+            if card_id(attached) == wanted:
+                count += 1
+    return count
+
+
+def could_be_in_own_deck(obs: Any, wanted: int) -> bool:
+    copies = OWN_DECK_CARD_COUNTS.get(wanted)
+    if copies is None:
+        return True
+    return known_owned_card_count(obs, wanted) < copies
+
+
+def has_possible_deck_card(obs: Any, wanted_ids: set[int]) -> bool:
+    return own_deck_count(obs) > 0 and any(could_be_in_own_deck(obs, wanted) for wanted in wanted_ids)
+
+
+def has_possible_poffin_target(obs: Any) -> bool:
+    return available_bench_space(obs, board_mine(obs)) > 0 and has_possible_deck_card(obs, POFFIN_TARGETS)
+
+
+def search_failed_recently(obs: Any, search_card_id: int) -> bool:
+    mine = board_mine(obs)
+    logs = list(getattr(obs, "logs", []) or [])
+    played = any(
+        enum_value(getattr(log, "type", None)) == 10
+        and getattr(log, "playerIndex", None) == mine
+        and getattr(log, "cardId", None) == search_card_id
+        for log in logs
+    )
+    shuffled = any(
+        enum_value(getattr(log, "type", None)) == 0
+        and getattr(log, "playerIndex", None) == mine
+        for log in logs
+    )
+    found_card = any(
+        enum_value(getattr(log, "type", None)) == 6
+        and getattr(log, "playerIndex", None) == mine
+        and enum_value(getattr(log, "fromArea", None)) == AREA_DECK
+        for log in logs
+    )
+    return played and shuffled and not found_card
+
+
 def available_bench_space(obs: Any, player_index: int) -> int:
     player = player_state(obs, player_index)
     if player is None:
@@ -1132,16 +1353,64 @@ def should_preserve_hand_for_alakazam(obs: Any) -> bool:
     return any(enum_value(getattr(option, "type", None)) == OPT_ATTACK for option in getattr(select, "option", []) or [])
 
 
+def opponent_pokemon_in_play(obs: Any) -> list[Any]:
+    opponent_index = 1 - board_mine(obs)
+    active = active_pokemon(obs, opponent_index)
+    pokemons = [active] if active is not None else []
+    pokemons.extend(bench_pokemon(obs, opponent_index))
+    return pokemons
+
+
+def opponent_has_articuno_veil(obs: Any) -> bool:
+    return any(getattr(pokemon, "id", None) == TEAM_ROCKETS_ARTICUNO for pokemon in opponent_pokemon_in_play(obs))
+
+
+def opponent_team_rocket_count(obs: Any) -> int:
+    return sum(1 for pokemon in opponent_pokemon_in_play(obs) if getattr(pokemon, "id", None) in TEAM_ROCKET_POKEMON)
+
+
+def team_rocket_lock_present(obs: Any) -> bool:
+    ids = {getattr(pokemon, "id", None) for pokemon in opponent_pokemon_in_play(obs)}
+    return TEAM_ROCKETS_ARTICUNO in ids and TEAM_ROCKETS_MEWTWO_EX in ids
+
+
+def opponent_pokemon_has_attack_effect_shield(obs: Any, pokemon: Any) -> bool:
+    if pokemon is None:
+        return False
+    if pokemon_has_energy(pokemon, EFFECT_SHIELD_ENERGIES):
+        return True
+    target_id = getattr(pokemon, "id", None)
+    return opponent_has_articuno_veil(obs) and target_id in TEAM_ROCKET_BASIC_POKEMON
+
+
 def opponent_active_has_attack_effect_shield(obs: Any) -> bool:
     active = active_pokemon(obs, 1 - board_mine(obs))
-    return pokemon_has_energy(active, EFFECT_SHIELD_ENERGIES)
+    return opponent_pokemon_has_attack_effect_shield(obs, active)
 
 
 def opponent_has_attack_effect_shield(obs: Any) -> bool:
-    opponent = player_state(obs, 1 - board_mine(obs))
-    if opponent is None:
-        return False
-    return any(pokemon_has_energy(pokemon, EFFECT_SHIELD_ENERGIES) for pokemon in [*(getattr(opponent, "active", []) or []), *(getattr(opponent, "bench", []) or [])])
+    return any(opponent_pokemon_has_attack_effect_shield(obs, pokemon) for pokemon in opponent_pokemon_in_play(obs))
+
+
+def regular_attacker_is_ready(pokemon: Any) -> bool:
+    pokemon_id = getattr(pokemon, "id", None)
+    required = REGULAR_ATTACK_REQUIREMENTS.get(pokemon_id)
+    return required is not None and attached_energy_count(pokemon) >= required
+
+
+def active_direct_damage_against_target(obs: Any, target: Any) -> int:
+    active = active_pokemon(obs, board_mine(obs))
+    active_id = getattr(active, "id", None)
+    if active_id == ALAKAZAM:
+        if not has_attack_energy(active) or opponent_pokemon_has_attack_effect_shield(obs, target):
+            return 0
+        return own_hand_count(obs) * 20
+    if not regular_attacker_is_ready(active):
+        return 0
+    damage = REGULAR_ATTACK_DAMAGE.get(active_id, 0)
+    if active_id == FEZANDIPITI_EX and getattr(target, "id", None) == TEAM_ROCKETS_MEWTWO_EX:
+        return damage * 2
+    return damage
 
 
 def opponent_has_pokemon(obs: Any, ids: set[int]) -> bool:
@@ -1191,7 +1460,9 @@ def needs_poffin_targets(obs: Any) -> bool:
         return False
     abra_total = count_in_play(obs, mine, ABRA) + count_hand(obs, ABRA)
     dunsparce_total = count_in_play(obs, mine, DUNSPARCE) + count_hand(obs, DUNSPARCE)
-    return abra_total < 3 or dunsparce_total < 2
+    needs_abra = abra_total < 3 and could_be_in_own_deck(obs, ABRA)
+    needs_dunsparce = dunsparce_total < 2 and could_be_in_own_deck(obs, DUNSPARCE)
+    return needs_abra or needs_dunsparce
 
 
 def needs_evolution_piece(obs: Any) -> bool:
@@ -1219,56 +1490,6 @@ def should_bench_shaymin(obs: Any, selected: list[int]) -> bool:
 
 def should_bench_fezandipiti(obs: Any) -> bool:
     return own_pokemon_was_knocked_out_recently(obs)
-
-
-def is_own_first_turn(obs: Any) -> bool:
-    state = current_state(obs)
-    if state is None:
-        return False
-    turn = int(getattr(state, "turn", 0) or 0)
-    first_player_value = getattr(state, "firstPlayer", -1)
-    first_player = int(first_player_value) if first_player_value is not None else -1
-    mine = board_mine(obs)
-    return (turn == 1 and first_player == mine) or (turn == 2 and first_player != mine)
-
-
-def should_attach_enriching_to_alakazam_line(obs: Any, current_option: Any) -> bool:
-    target = target_pokemon(obs, current_option)
-    if getattr(target, "id", None) not in ALAKAZAM_LINE:
-        return False
-    if attached_energy_count(target) > 0:
-        return False
-    if not is_own_first_turn(obs):
-        return False
-    if not can_draw_safely(obs, 4):
-        return False
-    return not has_other_draw_source(obs, current_option)
-
-
-def has_other_draw_source(obs: Any, current_option: Any) -> bool:
-    select = getattr(obs, "select", None)
-    for option in getattr(select, "option", []) or []:
-        if option is current_option:
-            continue
-        option_type = enum_value(getattr(option, "type", None))
-        if option_type == OPT_ABILITY:
-            ability_user = option_target_card_or_pokemon(obs, option)
-            ability_id = getattr(ability_user, "id", None)
-            if ability_id == DUDUNSPARCE and (has_run_away_draw_loop(obs) or can_draw_safely(obs, 3)):
-                return True
-            if ability_id == FEZANDIPITI_EX and can_draw_safely(obs, 3):
-                return True
-        if option_type == OPT_EVOLVE:
-            evolved_id = option_card_id(obs, option)
-            if evolved_id == KADABRA and can_draw_safely(obs, 2):
-                return True
-            if evolved_id == ALAKAZAM and can_draw_safely(obs, 3):
-                return True
-        if option_type == OPT_ATTACH and option_card_id(obs, option) == ENRICHING_ENERGY:
-            target = target_pokemon(obs, option)
-            if getattr(target, "id", None) not in ALAKAZAM_LINE and attached_energy_count(target) == 0 and can_draw_safely(obs, 4):
-                return True
-    return False
 
 
 def remember_recent_knockouts(obs: Any) -> None:
@@ -1368,12 +1589,41 @@ def has_kadabra_boss_ko_target(obs: Any) -> bool:
     return any(int(getattr(pokemon, "hp", 999) or 999) <= KADABRA_ATTACK_DAMAGE for pokemon in getattr(opponent, "bench", []) or [])
 
 
+def has_team_rocket_power_break_boss_target(obs: Any) -> bool:
+    opponent = player_state(obs, 1 - board_mine(obs))
+    if opponent is None:
+        return False
+    rocket_count = opponent_team_rocket_count(obs)
+    for pokemon in getattr(opponent, "bench", []) or []:
+        target_id = getattr(pokemon, "id", None)
+        damage = active_direct_damage_against_target(obs, pokemon)
+        hp = int(getattr(pokemon, "hp", 999) or 999)
+        if damage < hp:
+            continue
+        if target_id in (TEAM_ROCKETS_ARTICUNO, TEAM_ROCKETS_MEWTWO_EX):
+            return True
+        if rocket_count == 4 and target_id in TEAM_ROCKET_POKEMON:
+            return True
+    return False
+
+
 def score_boss_target(obs: Any, pokemon: Any) -> int:
     if pokemon is None:
         return 0
     hp = int(getattr(pokemon, "hp", 999) or 999)
     target_id = getattr(pokemon, "id", None)
     score = 200
+
+    direct_damage = active_direct_damage_against_target(obs, pokemon)
+    if direct_damage >= hp:
+        if target_id == TEAM_ROCKETS_MEWTWO_EX:
+            score += 3600
+        elif target_id == TEAM_ROCKETS_ARTICUNO:
+            score += 3300
+        elif target_id in TEAM_ROCKET_POKEMON and opponent_team_rocket_count(obs) == 4:
+            score += 3000
+        else:
+            score += 1200
 
     if own_prizes_left(obs) <= 1 and active_kadabra_has_attack_energy(obs) and hp <= KADABRA_ATTACK_DAMAGE:
         score += 2400 + max(0, KADABRA_ATTACK_DAMAGE - hp) * 8
@@ -1485,6 +1735,12 @@ def discard_has_alakazam_line(obs: Any) -> bool:
     return board_has_discard(obs, ALAKAZAM_LINE)
 
 
+def discard_pokemon_count(obs: Any) -> int:
+    player = player_state(obs, board_mine(obs))
+    discard = getattr(player, "discard", []) or [] if player is not None else []
+    return sum(1 for card in discard if card_id(card) in OWN_POKEMON)
+
+
 def is_recovery_effect(obs: Any) -> bool:
     select = getattr(obs, "select", None)
     effect_id = card_id(getattr(select, "effect", None))
@@ -1515,12 +1771,29 @@ def recovery_priorities(obs: Any) -> dict[int, int]:
             priorities[cid] += 240
     if psychic_energy_shortage(obs):
         priorities[BASIC_PSYCHIC] = 1420
+    if team_rocket_lock_present(obs):
+        priorities[FEZANDIPITI_EX] = 2200
     return priorities
 
 
 def score_recovery_card(obs: Any, card_id_value: int) -> int:
     line_in_discard = discard_has_alakazam_line(obs)
     energy_in_discard = board_has_discard(obs, {BASIC_PSYCHIC})
+    pokemon_in_discard = discard_pokemon_count(obs)
+    if card_id_value == NIGHT_STRETCHER and team_rocket_lock_present(obs) and board_has_discard(obs, {FEZANDIPITI_EX}):
+        return 1540
+    if card_id_value == SACRED_ASH and pokemon_in_discard:
+        low_deck = own_deck_count(obs)
+        safe_floor = deck_safety_floor(obs)
+        if low_deck == 0:
+            return 2200
+        if low_deck <= safe_floor + 2:
+            return 1600
+        if low_deck <= safe_floor + 4:
+            return 1250
+        if low_deck <= safe_floor + 8:
+            return 700
+        return 820 if line_in_discard else 260
     if not line_in_discard and not (energy_in_discard and psychic_energy_shortage(obs)):
         return 70
     if card_id_value == NIGHT_STRETCHER:
@@ -1528,7 +1801,7 @@ def score_recovery_card(obs: Any, card_id_value: int) -> int:
     if card_id_value == LANAS_AID:
         return 920 if line_in_discard else 720
     if card_id_value == SACRED_ASH:
-        return 820 if line_in_discard else 260
+        return 70
     return 300
 
 

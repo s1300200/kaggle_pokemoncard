@@ -455,12 +455,13 @@ def compact_step(
     entry: dict[str, Any],
     cards: dict[int, dict[str, str]],
     attacks: dict[int, str],
+    action_override: list[Any] | None = None,
 ) -> dict[str, Any]:
     obs = entry["observation"]
     current = obs["current"]
     active_player = int(current.get("yourIndex", 0))
     select = obs.get("select") or {}
-    action = entry.get("action") or []
+    action = action_override if action_override is not None else (entry.get("action") or [])
     selected = selected_option_indexes(action)
     options = []
     for option_index, option in enumerate(select.get("option") or []):
@@ -493,12 +494,30 @@ def compact_step(
 
 def compact_payload(payload: dict[str, Any], cards: dict[int, dict[str, str]], attacks: dict[int, str]) -> dict[str, Any]:
     steps = []
-    for index, pair in enumerate(payload.get("steps") or []):
-        active = next((entry for entry in pair if entry.get("status") == "ACTIVE"), None)
+    last_current: dict[str, Any] = {}
+    raw_steps = payload.get("steps") or []
+    actions_are_shifted = "schema_version" in payload
+    for index, pair in enumerate(raw_steps):
+        active = next(
+            (
+                entry
+                for entry in pair
+                if entry.get("status") == "ACTIVE"
+                and isinstance((entry.get("observation") or {}).get("current"), dict)
+            ),
+            None,
+        )
         if active is not None:
-            steps.append(compact_step(index, active, cards, attacks))
+            action_override = None
+            if actions_are_shifted and index + 1 < len(raw_steps):
+                player_index = int(active["observation"]["current"].get("yourIndex", 0))
+                next_pair = raw_steps[index + 1]
+                if 0 <= player_index < len(next_pair):
+                    action_override = next_pair[player_index].get("action") or []
+            steps.append(compact_step(index, active, cards, attacks, action_override))
+            last_current = active["observation"]["current"]
     final = payload.get("final_observation") or {}
-    final_current = final.get("current") or {}
+    final_current = final.get("current") or last_current
     return {
         "summary": {
             "name": payload.get("name"),

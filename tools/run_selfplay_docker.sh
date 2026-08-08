@@ -6,8 +6,8 @@ NAME="${1:-selfplay_latest}"
 MAX_STEPS="${MAX_STEPS:-2000}"
 WORK="$(mktemp -d /private/tmp/pokemon_selfplay.XXXXXX)"
 
-mkdir -p "$WORK/pokemon-tcg-ai-battle" "$WORK/reports" "$ROOT/reports"
-cp -R "$ROOT/pokemon-tcg-ai-battle/sample_submission" "$WORK/pokemon-tcg-ai-battle/"
+mkdir -p "$WORK/submissions" "$WORK/reports" "$ROOT/reports"
+cp -R "$ROOT/submissions/pokemon_tcg_rule_based_v1" "$WORK/submissions/"
 cp -R "$ROOT/tools" "$WORK/tools"
 
 docker run --rm --platform linux/arm64 \

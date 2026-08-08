@@ -9,15 +9,15 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AGENT_DIR = ROOT / "pokemon-tcg-ai-battle" / "sample_submission" / "sample_submission"
+AGENT_DIR = ROOT / "submissions" / "pokemon_tcg_rule_based_v1"
 
 
 def load_agent_modules() -> tuple[Any, Any]:
     sys.path.insert(0, str(AGENT_DIR))
     import main  # type: ignore
-    from cg.game import battle_finish, battle_select, battle_start, visualize_data  # type: ignore
+    from cg.game import battle_finish, battle_select, battle_start  # type: ignore
 
-    return main, (battle_start, battle_select, battle_finish, visualize_data)
+    return main, (battle_start, battle_select, battle_finish)
 
 
 def read_deck() -> list[int]:
@@ -35,27 +35,19 @@ def battle_done(obs: dict[str, Any]) -> bool:
     return current.get("result", -1) != -1
 
 
-def normalize_visualize(raw: str) -> Any:
-    try:
-        return json.loads(raw)
-    except json.JSONDecodeError:
-        return raw
-
-
-def make_step_entry(obs: dict[str, Any], action: list[int], status: str, reward: int | None, visualize: Any) -> dict[str, Any]:
+def make_step_entry(obs: dict[str, Any], action: list[int], status: str, reward: int | None) -> dict[str, Any]:
     return {
         "action": action,
         "info": {},
         "observation": obs,
         "reward": reward,
         "status": status,
-        "visualize": [visualize],
     }
 
 
 def run_self_play(max_steps: int, out_path: Path) -> dict[str, Any]:
     main, game = load_agent_modules()
-    battle_start, battle_select, battle_finish, visualize_data = game
+    battle_start, battle_select, battle_finish = game
 
     deck = read_deck()
     if len(deck) != 60:
@@ -71,12 +63,11 @@ def run_self_play(max_steps: int, out_path: Path) -> dict[str, Any]:
             player = current_player(obs)
             action = main.agent(obs)
             before = obs
-            visualize = normalize_visualize(visualize_data())
             next_obs = battle_select(action)
 
             pair = [
-                make_step_entry(before, action if player == 0 else [], "ACTIVE" if player == 0 else "INACTIVE", 0, visualize),
-                make_step_entry(before, action if player == 1 else [], "ACTIVE" if player == 1 else "INACTIVE", 0, visualize),
+                make_step_entry(before, action if player == 0 else [], "ACTIVE" if player == 0 else "INACTIVE", 0),
+                make_step_entry(before, action if player == 1 else [], "ACTIVE" if player == 1 else "INACTIVE", 0),
             ]
             steps.append(pair)
             obs = next_obs

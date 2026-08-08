@@ -10,6 +10,7 @@
 
 # Development utilities.
 !tools/**
+!tests/**
 
 # Lightweight reports and strategy notes only.
 !reports/*.md
