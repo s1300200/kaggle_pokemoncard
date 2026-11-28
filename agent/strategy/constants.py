@@ -1,0 +1,465 @@
+"""Card IDs, engine enum values, and fixed priority tables."""
+
+from __future__ import annotations
+
+# Deck reference: Yushin Ito / bono / 213tubo; see docs/research/.
+# Numeric enum values follow the competition cg.api SDK.
+
+
+BASIC_PSYCHIC = 5
+
+
+MIST_ENERGY = 11
+
+
+ENRICHING_ENERGY = 13
+
+
+SPIKY_ENERGY = 14
+
+
+GROW_GRASS_ENERGY = 18
+
+
+TELEPATH_PSYCHIC = 19
+
+
+ROCK_FIGHTING_ENERGY = 20
+
+
+DUDUNSPARCE = 66
+
+
+FEZANDIPITI_EX = 140
+
+
+DUNSPARCE = 305
+
+
+CRUSTLE = 345
+
+
+SHAYMIN = 343
+
+
+ABRA = 741
+
+
+KADABRA = 742
+
+
+ALAKAZAM = 743
+
+
+RARE_CANDY = 1079
+
+
+ENHANCED_HAMMER = 1081
+
+
+BUDDY_BUDDY_POFFIN = 1086
+
+
+NIGHT_STRETCHER = 1097
+
+
+SACRED_ASH = 1129
+
+
+POKE_PAD = 1152
+
+
+BOSSS_ORDERS = 1182
+
+
+LANAS_AID = 1184
+
+
+XEROSICS_MACHINATIONS = 1197
+
+
+HILDA = 1225
+
+
+DAWN = 1231
+
+
+NIGHTTIME_MINE = 1266
+
+
+MEGA_STARMIE_EX = 1031
+
+
+KADABRA_ATTACK_DAMAGE = 30
+
+
+CORE_TARGET_PRIORITY = {
+    ALAKAZAM: 500,
+    FEZANDIPITI_EX: 450,
+    MEGA_STARMIE_EX: 440,
+    190: 420,  # Archaludon ex
+    648: 420,  # Marnie's Grimmsnarl ex
+    756: 420,  # Mega Kangaskhan ex
+    381: 400,  # Cynthia's Garchomp ex
+}
+
+
+KNOWN_EX = {FEZANDIPITI_EX, MEGA_STARMIE_EX, 190, 648, 756, 381}
+
+
+SPECIAL_ENERGIES = {
+    9,
+    10,
+    MIST_ENERGY,
+    12,
+    ENRICHING_ENERGY,
+    SPIKY_ENERGY,
+    15,
+    16,
+    17,
+    GROW_GRASS_ENERGY,
+    TELEPATH_PSYCHIC,
+    ROCK_FIGHTING_ENERGY,
+}
+
+
+ALAKAZAM_LINE = {ABRA, KADABRA, ALAKAZAM}
+
+
+ALAKAZAM_ATTACK_ENERGIES = {BASIC_PSYCHIC, TELEPATH_PSYCHIC}
+
+
+EFFECT_SHIELD_ENERGIES = {MIST_ENERGY}
+
+
+BENCH_DAMAGE_THREATS = {MEGA_STARMIE_EX}
+
+
+TERA_POKEMON = {
+    30,
+    40,
+    52,
+    83,
+    96,
+    99,
+    108,
+    117,
+    121,
+    130,
+    153,
+    154,
+    161,
+    176,
+    189,
+    193,
+    210,
+    223,
+    229,
+    231,
+    236,
+    239,
+    241,
+    243,
+    244,
+    246,
+    248,
+    249,
+    316,
+    320,
+    957,
+    979,
+}
+
+
+ENERGY_DISCARD_PRIORITY = {
+    MIST_ENERGY: 10,
+    SPIKY_ENERGY: 30,
+    GROW_GRASS_ENERGY: 45,
+    ROCK_FIGHTING_ENERGY: 50,
+    TELEPATH_PSYCHIC: 60,
+    ENRICHING_ENERGY: 70,
+}
+
+
+RETREAT_COST = {
+    DUNSPARCE: 1,
+    ABRA: 1,
+    KADABRA: 1,
+    ALAKAZAM: 1,
+    DUDUNSPARCE: 3,
+    SHAYMIN: 1,
+    FEZANDIPITI_EX: 1,
+}
+
+
+OPPONENT_RETREAT_COST = {
+    117: 1,  # Cornerstone Mask Ogerpon ex
+    190: 2,  # Archaludon ex
+    344: 2,  # Dwebble
+    CRUSTLE: 3,
+    360: 1,  # Misty's Staryu
+    361: 1,  # Misty's Starmie
+    379: 1,  # Cynthia's Gible
+    380: 1,  # Cynthia's Gabite
+    381: 0,  # Cynthia's Garchomp ex
+    646: 1,  # Marnie's Impidimp
+    647: 1,  # Marnie's Morgrem
+    648: 2,  # Marnie's Grimmsnarl ex
+    756: 3,  # Mega Kangaskhan ex
+    MEGA_STARMIE_EX: 2,
+}
+
+
+AREA_DECK = 1
+
+
+AREA_HAND = 2
+
+
+AREA_DISCARD = 3
+
+
+AREA_ACTIVE = 4
+
+
+AREA_BENCH = 5
+
+
+AREA_PRIZE = 6
+
+
+AREA_STADIUM = 7
+
+
+AREA_LOOKING = 12
+
+
+CTX_MAIN = 0
+
+
+CTX_SETUP_ACTIVE = 1
+
+
+CTX_SETUP_BENCH = 2
+
+
+CTX_SWITCH = 3
+
+
+CTX_TO_ACTIVE = 4
+
+
+CTX_TO_BENCH = 5
+
+
+CTX_TO_FIELD = 6
+
+
+CTX_TO_HAND = 7
+
+
+CTX_DISCARD = 8
+
+
+CTX_TO_DECK = 9
+
+
+CTX_TO_DECK_BOTTOM = 10
+
+
+CTX_TO_PRIZE = 11
+
+
+CTX_NOT_MOVE = 12
+
+
+CTX_DAMAGE_COUNTER = 13
+
+
+CTX_DAMAGE_COUNTER_ANY = 14
+
+
+CTX_DAMAGE = 15
+
+
+CTX_REMOVE_DAMAGE_COUNTER = 16
+
+
+CTX_HEAL = 17
+
+
+CTX_EVOLVES_FROM = 18
+
+
+CTX_EVOLVES_TO = 19
+
+
+CTX_EFFECT_TARGET = 25
+
+
+CTX_DISCARD_ENERGY_CARD = 26
+
+
+CTX_DISCARD_TOOL_CARD = 27
+
+
+CTX_DISCARD_CARD_OR_ATTACHED_CARD = 29
+
+
+CTX_DISCARD_ENERGY = 30
+
+
+CTX_TO_HAND_ENERGY = 31
+
+
+CTX_TO_DECK_ENERGY = 32
+
+
+CTX_ATTACK = 35
+
+
+CTX_EVOLVE = 37
+
+
+CTX_DRAW_COUNT = 38
+
+
+CTX_DAMAGE_COUNTER_COUNT = 39
+
+
+CTX_REMOVE_DAMAGE_COUNTER_COUNT = 40
+
+
+CTX_IS_FIRST = 41
+
+
+CTX_MULLIGAN = 42
+
+
+CTX_ACTIVATE = 43
+
+
+CTX_FIRST_EFFECT = 44
+
+
+CTX_MORE_DEVOLVE = 45
+
+
+CTX_COIN_HEAD = 46
+
+
+OPT_NUMBER = 0
+
+
+OPT_YES = 1
+
+
+OPT_NO = 2
+
+
+OPT_CARD = 3
+
+
+OPT_TOOL_CARD = 4
+
+
+OPT_ENERGY_CARD = 5
+
+
+OPT_ENERGY = 6
+
+
+OPT_PLAY = 7
+
+
+OPT_ATTACH = 8
+
+
+OPT_EVOLVE = 9
+
+
+OPT_ABILITY = 10
+
+
+OPT_DISCARD = 11
+
+
+OPT_RETREAT = 12
+
+
+OPT_ATTACK = 13
+
+
+OPT_END = 14
+
+
+OPT_SKILL = 15
+
+
+OPT_SPECIAL_CONDITION = 16
+
+
+SETUP_ACTIVE_PRIORITY = {
+    DUNSPARCE: 1000,
+    ABRA: 800,
+    FEZANDIPITI_EX: 450,
+    SHAYMIN: 0,
+}
+
+
+SETUP_BENCH_PRIORITY = {
+    ABRA: 1000,
+    DUNSPARCE: 800,
+    SHAYMIN: 0,
+    FEZANDIPITI_EX: 0,
+}
+
+
+SEARCH_PRIORITY = {
+    ALAKAZAM: 1000,
+    KADABRA: 920,
+    ABRA: 900,
+    RARE_CANDY: 880,
+    TELEPATH_PSYCHIC: 820,
+    DUDUNSPARCE: 650,
+    DUNSPARCE: 620,
+    POKE_PAD: 580,
+    BUDDY_BUDDY_POFFIN: 570,
+    BASIC_PSYCHIC: 520,
+    ENRICHING_ENERGY: 510,
+    BOSSS_ORDERS: 420,
+    XEROSICS_MACHINATIONS: 400,
+    NIGHT_STRETCHER: 370,
+    ENHANCED_HAMMER: 340,
+    SACRED_ASH: 250,
+    LANAS_AID: 240,
+    NIGHTTIME_MINE: 150,
+    SHAYMIN: 120,
+    FEZANDIPITI_EX: 110,
+}
+
+
+DISCARD_PRIORITY = {
+    ENHANCED_HAMMER: 160,
+    LANAS_AID: 180,
+    SACRED_ASH: 200,
+    SHAYMIN: 220,
+    FEZANDIPITI_EX: 230,
+    DUNSPARCE: 260,
+    DUDUNSPARCE: 300,
+    BASIC_PSYCHIC: 330,
+    ENRICHING_ENERGY: 340,
+    NIGHTTIME_MINE: 350,
+    NIGHT_STRETCHER: 360,
+    BOSSS_ORDERS: 420,
+    XEROSICS_MACHINATIONS: 430,
+    BUDDY_BUDDY_POFFIN: 460,
+    POKE_PAD: 500,
+    TELEPATH_PSYCHIC: 620,
+    RARE_CANDY: 700,
+    HILDA: 720,
+    DAWN: 740,
+    ABRA: 820,
+    KADABRA: 900,
+    ALAKAZAM: 1000,
+}

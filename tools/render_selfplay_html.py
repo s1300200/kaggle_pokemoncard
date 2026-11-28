@@ -2,16 +2,12 @@ from __future__ import annotations
 
 import argparse
 import csv
-import html
 import json
 import re
 from pathlib import Path
 from typing import Any
 
-
 ROOT = Path(__file__).resolve().parents[1]
-CARD_DATA = ROOT / "pokemon-tcg-ai-battle" / "JP_Card_Data.csv"
-CARD_IMPL = ROOT / "pokemon-tcg-ai-battle" / "ptcg_engine" / "ptcgProgram 22" / "CardImpl.h"
 
 SELECT_TYPES = [
     "Main",
@@ -200,9 +196,11 @@ def name_at(items: list[str], value: Any) -> str:
     return str(value)
 
 
-def load_cards() -> dict[int, dict[str, str]]:
+def load_cards(path: Path | None = None) -> dict[int, dict[str, str]]:
     cards: dict[int, dict[str, str]] = {}
-    with CARD_DATA.open(newline="", encoding="utf-8-sig") as f:
+    if path is None:
+        return cards
+    with path.open(newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             card_id = int(row["カード ID"])
             cards.setdefault(
@@ -218,9 +216,11 @@ def load_cards() -> dict[int, dict[str, str]]:
     return cards
 
 
-def load_attacks() -> dict[int, str]:
+def load_attacks(path: Path | None = None) -> dict[int, str]:
     attacks: dict[int, str] = {}
-    text = CARD_IMPL.read_text(encoding="utf-8-sig")
+    if path is None:
+        return attacks
+    text = path.read_text(encoding="utf-8-sig")
     for attack_id, name in re.findall(r"\.attack\((\d+),\s*u8\"([^\"]*)\"", text):
         attacks[int(attack_id)] = name or f"ワザ #{attack_id}"
     return attacks
@@ -277,7 +277,9 @@ def get_area_list(current: dict[str, Any], player_index: int, area: Any) -> list
     return value if isinstance(value, list) else None
 
 
-def get_card(current: dict[str, Any], player_index: int, area: Any, index: Any) -> dict[str, Any] | None:
+def get_card(
+    current: dict[str, Any], player_index: int, area: Any, index: Any
+) -> dict[str, Any] | None:
     cards = get_area_list(current, player_index, area)
     if cards is None:
         return None
@@ -316,7 +318,9 @@ def summarize_card(card: dict[str, Any] | None, cards: dict[int, dict[str, str]]
         "damage": damage,
         "energies": energies,
         "tools": [card_label(t, cards) for t in card.get("tools") or [] if isinstance(t, dict)],
-        "preEvolution": [card_label(p, cards) for p in card.get("preEvolution") or [] if isinstance(p, dict)],
+        "preEvolution": [
+            card_label(p, cards) for p in card.get("preEvolution") or [] if isinstance(p, dict)
+        ],
     }
 
 
@@ -330,7 +334,11 @@ def summarize_player(player: dict[str, Any], cards: dict[int, dict[str, str]]) -
         "deckCount": player.get("deckCount"),
         "prizeRemaining": len(player.get("prize") or []),
         "discardCount": len(discard),
-        "hand": [card_label(c, cards) for c in hand or [] if isinstance(c, dict)] if isinstance(hand, list) else None,
+        "hand": (
+            [card_label(c, cards) for c in hand or [] if isinstance(c, dict)]
+            if isinstance(hand, list)
+            else None
+        ),
         "discardRecent": [card_label(c, cards) for c in discard[-8:] if isinstance(c, dict)],
         "status": {
             "poisoned": player.get("poisoned"),
@@ -359,11 +367,15 @@ def option_card_label(
             energy_cards = card.get("energyCards") or []
             energy_index = option.get("energyIndex")
             if isinstance(energy_index, int) and 0 <= energy_index < len(energy_cards):
-                return f"{card_label(energy_cards[energy_index], cards)} / {card_label(card, cards)}"
+                return (
+                    f"{card_label(energy_cards[energy_index], cards)} / {card_label(card, cards)}"
+                )
         return card_label(card, cards)
     if opt_type in {"Attach", "Evolve"}:
         source = get_card(current, active_player, option.get("area"), option.get("index"))
-        target = get_card(current, active_player, option.get("inPlayArea"), option.get("inPlayIndex"))
+        target = get_card(
+            current, active_player, option.get("inPlayArea"), option.get("inPlayIndex")
+        )
         return f"{card_label(source, cards)} -> {card_label(target, cards)}"
     if opt_type in {"Ability", "Discard"}:
         card = get_card(current, active_player, option.get("area"), option.get("index"))
@@ -395,7 +407,9 @@ def describe_option(
     return f"{prefix}: {detail}{location}" if detail else f"{prefix}{location}"
 
 
-def describe_log(log: dict[str, Any], cards: dict[int, dict[str, str]], attacks: dict[int, str]) -> str:
+def describe_log(
+    log: dict[str, Any], cards: dict[int, dict[str, str]], attacks: dict[int, str]
+) -> str:
     log_type = name_at(LOG_TYPES, log.get("type"))
     p = log.get("playerIndex")
     player = f"P{p}" if p is not None else "P?"
@@ -413,7 +427,9 @@ def describe_log(log: dict[str, Any], cards: dict[int, dict[str, str]], attacks:
     if log_type == "DrawReverse":
         return f"{player}: カードを引いた"
     if log_type == "MoveCard":
-        return f"{player}: {card} {area_name(log.get('fromArea'))} -> {area_name(log.get('toArea'))}"
+        return (
+            f"{player}: {card} {area_name(log.get('fromArea'))} -> {area_name(log.get('toArea'))}"
+        )
     if log_type == "MoveCardReverse":
         return f"{player}: 伏せカード {area_name(log.get('fromArea'))} -> {area_name(log.get('toArea'))}"
     if log_type == "Switch":
@@ -491,7 +507,9 @@ def compact_step(
     }
 
 
-def compact_payload(payload: dict[str, Any], cards: dict[int, dict[str, str]], attacks: dict[int, str]) -> dict[str, Any]:
+def compact_payload(
+    payload: dict[str, Any], cards: dict[int, dict[str, str]], attacks: dict[int, str]
+) -> dict[str, Any]:
     steps = []
     for index, pair in enumerate(payload.get("steps") or []):
         active = next((entry for entry in pair if entry.get("status") == "ACTIVE"), None)
@@ -752,19 +770,28 @@ render();
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("input", type=Path, nargs="?", default=ROOT / "reports" / "selfplay_latest.json")
+    parser.add_argument(
+        "input", type=Path, nargs="?", default=ROOT / "reports" / "selfplay_latest.json"
+    )
     parser.add_argument("--out", type=Path, default=ROOT / "reports" / "selfplay_latest.html")
-    parser.add_argument("--compact-json", type=Path, default=ROOT / "reports" / "selfplay_latest_compact.json")
+    parser.add_argument(
+        "--compact-json", type=Path, default=ROOT / "reports" / "selfplay_latest_compact.json"
+    )
+    parser.add_argument("--card-data", type=Path, help="Optional JP_Card_Data.csv for card names")
+    parser.add_argument("--card-impl", type=Path, help="Optional CardImpl.h for attack names")
     args = parser.parse_args()
 
-    cards = load_cards()
-    attacks = load_attacks()
-    payload = json.loads(args.input.read_text())
+    cards = load_cards(args.card_data)
+    attacks = load_attacks(args.card_impl)
+    payload = json.loads(args.input.read_text(encoding="utf-8"))
     compact = compact_payload(payload, cards, attacks)
 
     args.compact_json.parent.mkdir(parents=True, exist_ok=True)
-    args.compact_json.write_text(json.dumps(compact, ensure_ascii=False, indent=2))
-    args.out.write_text(render_html(compact))
+    args.compact_json.write_text(
+        json.dumps(compact, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(render_html(compact), encoding="utf-8")
 
     print(f"wrote={args.out}")
     print(f"compact_json={args.compact_json}")

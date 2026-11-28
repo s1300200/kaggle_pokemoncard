@@ -1,34 +1,36 @@
-# Ignore everything by default so large local data does not slip into GitHub.
-*
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key
+.DS_Store
+.idea/
+.vscode/
 
-# Allow traversal into directories.
-!*/
-
-# Core submission artifacts. rules.py is intentionally included.
-!submissions/**
-!pokemon-tcg-ai-battle/sample_submission/sample_submission/**
-
-# Development utilities.
-!tools/**
-
-# Lightweight reports and strategy notes only.
-!reports/*.md
-!reports/*.html
-!reports/*.csv
-
-# Repository metadata and docs.
-!.gitignore
-!README.md
-
-# Local/system/cache files.
-**/.DS_Store
-**/__pycache__/
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
 *.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
 
-# Large generated data and downloaded datasets stay local.
-reports/*.json
+# Competition SDK, datasets, downloaded references, generated artifacts
+vendor/
+data/
+dist/
+build/
+reports/
 replays/
 leaderboard_downloads/
-pokemon-tcg-ai-battle/Card_ID*.pdf
-pokemon-tcg-ai-battle/*_Card_Data.csv
-pokemon-tcg-ai-battle/ptcg_engine/
+pokemon-tcg-ai-battle/
+submissions/
+*.zip
+*.so
+*.dylib
+*.dll
