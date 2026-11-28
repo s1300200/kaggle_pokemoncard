@@ -1,0 +1,206 @@
+﻿rank,team,score,episode_id,card_id,count,jp_name,en_name,kind,rule
+1,Yushin Ito,1289.4,85055505,5,2,基本【超】エネルギー,Basic {P} Energy,基本エネルギー,n/a
+1,Yushin Ito,1289.4,85055505,13,1,リッチエネルギー,Enriching Energy,特殊エネルギー,ACE SPEC
+1,Yushin Ito,1289.4,85055505,19,4,テレパス【超】エネルギー,Telepath Psychic Energy,特殊エネルギー,n/a
+1,Yushin Ito,1289.4,85055505,66,2,ノココッチ,Dudunsparce,ポケモン/1進化,n/a
+1,Yushin Ito,1289.4,85055505,140,1,キチキギスex,Fezandipiti ex,ポケモン/たね,ex
+1,Yushin Ito,1289.4,85055505,305,3,ノコッチ,Dunsparce,ポケモン/たね,n/a
+1,Yushin Ito,1289.4,85055505,343,1,シェイミ,Shaymin,ポケモン/たね,n/a
+1,Yushin Ito,1289.4,85055505,741,4,ケーシィ,Abra,ポケモン/たね,n/a
+1,Yushin Ito,1289.4,85055505,742,4,ユンゲラー,Kadabra,ポケモン/1進化,n/a
+1,Yushin Ito,1289.4,85055505,743,4,フーディン,Alakazam,ポケモン/2進化,n/a
+1,Yushin Ito,1289.4,85055505,1079,3,ふしぎなアメ,Rare Candy,グッズ,n/a
+1,Yushin Ito,1289.4,85055505,1081,3,改造ハンマー,Enhanced Hammer,グッズ,n/a
+1,Yushin Ito,1289.4,85055505,1086,4,なかよしポフィン,Buddy-Buddy Poffin,グッズ,n/a
+1,Yushin Ito,1289.4,85055505,1097,1,夜のタンカ,Night Stretcher,グッズ,n/a
+1,Yushin Ito,1289.4,85055505,1129,1,せいなるはい,Sacred Ash,グッズ,n/a
+1,Yushin Ito,1289.4,85055505,1152,4,ポケパッド,Poké Pad,グッズ,n/a
+1,Yushin Ito,1289.4,85055505,1182,3,ボスの指令,Boss’s Orders,サポート,n/a
+1,Yushin Ito,1289.4,85055505,1184,1,スイレンのお世話,Lana’s Aid,サポート,n/a
+1,Yushin Ito,1289.4,85055505,1197,3,クセロシキのたくらみ,Xerosic’s Machinations,サポート,n/a
+1,Yushin Ito,1289.4,85055505,1225,4,トウコ,Hilda,サポート,n/a
+1,Yushin Ito,1289.4,85055505,1231,4,ヒカリ,Dawn,サポート,n/a
+1,Yushin Ito,1289.4,85055505,1266,3,夜の鉱山,Nighttime Mine,スタジアム,n/a
+2,Majkel1337,1133.4,85055561,5,3,基本【超】エネルギー,Basic {P} Energy,基本エネルギー,n/a
+2,Majkel1337,1133.4,85055561,13,1,リッチエネルギー,Enriching Energy,特殊エネルギー,ACE SPEC
+2,Majkel1337,1133.4,85055561,19,4,テレパス【超】エネルギー,Telepath Psychic Energy,特殊エネルギー,n/a
+2,Majkel1337,1133.4,85055561,66,3,ノココッチ,Dudunsparce,ポケモン/1進化,n/a
+2,Majkel1337,1133.4,85055561,305,4,ノコッチ,Dunsparce,ポケモン/たね,n/a
+2,Majkel1337,1133.4,85055561,741,4,ケーシィ,Abra,ポケモン/たね,n/a
+2,Majkel1337,1133.4,85055561,742,4,ユンゲラー,Kadabra,ポケモン/1進化,n/a
+2,Majkel1337,1133.4,85055561,743,4,フーディン,Alakazam,ポケモン/2進化,n/a
+2,Majkel1337,1133.4,85055561,1079,4,ふしぎなアメ,Rare Candy,グッズ,n/a
+2,Majkel1337,1133.4,85055561,1081,4,改造ハンマー,Enhanced Hammer,グッズ,n/a
+2,Majkel1337,1133.4,85055561,1086,4,なかよしポフィン,Buddy-Buddy Poffin,グッズ,n/a
+2,Majkel1337,1133.4,85055561,1097,3,夜のタンカ,Night Stretcher,グッズ,n/a
+2,Majkel1337,1133.4,85055561,1129,1,せいなるはい,Sacred Ash,グッズ,n/a
+2,Majkel1337,1133.4,85055561,1152,4,ポケパッド,Poké Pad,グッズ,n/a
+2,Majkel1337,1133.4,85055561,1182,3,ボスの指令,Boss’s Orders,サポート,n/a
+2,Majkel1337,1133.4,85055561,1184,1,スイレンのお世話,Lana’s Aid,サポート,n/a
+2,Majkel1337,1133.4,85055561,1225,4,トウコ,Hilda,サポート,n/a
+2,Majkel1337,1133.4,85055561,1231,4,ヒカリ,Dawn,サポート,n/a
+2,Majkel1337,1133.4,85055561,1264,1,バトルコロシアム,Battle Cage,スタジアム,n/a
+3,capbloo,1130.5,85056115,5,2,基本【超】エネルギー,Basic {P} Energy,基本エネルギー,n/a
+3,capbloo,1130.5,85056115,13,1,リッチエネルギー,Enriching Energy,特殊エネルギー,ACE SPEC
+3,capbloo,1130.5,85056115,19,4,テレパス【超】エネルギー,Telepath Psychic Energy,特殊エネルギー,n/a
+3,capbloo,1130.5,85056115,66,3,ノココッチ,Dudunsparce,ポケモン/1進化,n/a
+3,capbloo,1130.5,85056115,245,1,フーディン,Alakazam,ポケモン/2進化,n/a
+3,capbloo,1130.5,85056115,305,3,ノコッチ,Dunsparce,ポケモン/たね,n/a
+3,capbloo,1130.5,85056115,343,1,シェイミ,Shaymin,ポケモン/たね,n/a
+3,capbloo,1130.5,85056115,741,4,ケーシィ,Abra,ポケモン/たね,n/a
+3,capbloo,1130.5,85056115,742,4,ユンゲラー,Kadabra,ポケモン/1進化,n/a
+3,capbloo,1130.5,85056115,743,3,フーディン,Alakazam,ポケモン/2進化,n/a
+3,capbloo,1130.5,85056115,1079,4,ふしぎなアメ,Rare Candy,グッズ,n/a
+3,capbloo,1130.5,85056115,1081,4,改造ハンマー,Enhanced Hammer,グッズ,n/a
+3,capbloo,1130.5,85056115,1086,4,なかよしポフィン,Buddy-Buddy Poffin,グッズ,n/a
+3,capbloo,1130.5,85056115,1097,2,夜のタンカ,Night Stretcher,グッズ,n/a
+3,capbloo,1130.5,85056115,1129,1,せいなるはい,Sacred Ash,グッズ,n/a
+3,capbloo,1130.5,85056115,1152,4,ポケパッド,Poké Pad,グッズ,n/a
+3,capbloo,1130.5,85056115,1182,3,ボスの指令,Boss’s Orders,サポート,n/a
+3,capbloo,1130.5,85056115,1184,2,スイレンのお世話,Lana’s Aid,サポート,n/a
+3,capbloo,1130.5,85056115,1197,1,クセロシキのたくらみ,Xerosic’s Machinations,サポート,n/a
+3,capbloo,1130.5,85056115,1225,4,トウコ,Hilda,サポート,n/a
+3,capbloo,1130.5,85056115,1231,4,ヒカリ,Dawn,サポート,n/a
+3,capbloo,1130.5,85056115,1264,1,バトルコロシアム,Battle Cage,スタジアム,n/a
+4,bono,1123.3,85056109,5,2,基本【超】エネルギー,Basic {P} Energy,基本エネルギー,n/a
+4,bono,1123.3,85056109,13,1,リッチエネルギー,Enriching Energy,特殊エネルギー,ACE SPEC
+4,bono,1123.3,85056109,19,4,テレパス【超】エネルギー,Telepath Psychic Energy,特殊エネルギー,n/a
+4,bono,1123.3,85056109,66,2,ノココッチ,Dudunsparce,ポケモン/1進化,n/a
+4,bono,1123.3,85056109,140,1,キチキギスex,Fezandipiti ex,ポケモン/たね,ex
+4,bono,1123.3,85056109,305,3,ノコッチ,Dunsparce,ポケモン/たね,n/a
+4,bono,1123.3,85056109,343,1,シェイミ,Shaymin,ポケモン/たね,n/a
+4,bono,1123.3,85056109,741,4,ケーシィ,Abra,ポケモン/たね,n/a
+4,bono,1123.3,85056109,742,4,ユンゲラー,Kadabra,ポケモン/1進化,n/a
+4,bono,1123.3,85056109,743,4,フーディン,Alakazam,ポケモン/2進化,n/a
+4,bono,1123.3,85056109,1079,3,ふしぎなアメ,Rare Candy,グッズ,n/a
+4,bono,1123.3,85056109,1081,3,改造ハンマー,Enhanced Hammer,グッズ,n/a
+4,bono,1123.3,85056109,1086,4,なかよしポフィン,Buddy-Buddy Poffin,グッズ,n/a
+4,bono,1123.3,85056109,1097,1,夜のタンカ,Night Stretcher,グッズ,n/a
+4,bono,1123.3,85056109,1129,1,せいなるはい,Sacred Ash,グッズ,n/a
+4,bono,1123.3,85056109,1152,4,ポケパッド,Poké Pad,グッズ,n/a
+4,bono,1123.3,85056109,1182,3,ボスの指令,Boss’s Orders,サポート,n/a
+4,bono,1123.3,85056109,1184,1,スイレンのお世話,Lana’s Aid,サポート,n/a
+4,bono,1123.3,85056109,1197,3,クセロシキのたくらみ,Xerosic’s Machinations,サポート,n/a
+4,bono,1123.3,85056109,1225,4,トウコ,Hilda,サポート,n/a
+4,bono,1123.3,85056109,1231,4,ヒカリ,Dawn,サポート,n/a
+4,bono,1123.3,85056109,1266,3,夜の鉱山,Nighttime Mine,スタジアム,n/a
+5,ごんさくよねきち,1118.9,85055126,7,15,基本【悪】エネルギー,Basic {D} Energy,基本エネルギー,n/a
+5,ごんさくよねきち,1118.9,85055126,112,4,マシマシラ,Munkidori,ポケモン/たね,n/a
+5,ごんさくよねきち,1118.9,85055126,646,4,マリィのベロバー,Marnie's Impidimp,ポケモン/たね,n/a
+5,ごんさくよねきち,1118.9,85055126,647,2,マリィのギモー,Marnie's Morgrem,ポケモン/1進化,n/a
+5,ごんさくよねきち,1118.9,85055126,648,4,マリィのオーロンゲex,Marnie's Grimmsnarl ex,ポケモン/2進化,ex
+5,ごんさくよねきち,1118.9,85055126,649,2,マリィのモルペコ,Marnie's Morpeko,ポケモン/たね,n/a
+5,ごんさくよねきち,1118.9,85055126,1079,4,ふしぎなアメ,Rare Candy,グッズ,n/a
+5,ごんさくよねきち,1118.9,85055126,1086,4,なかよしポフィン,Buddy-Buddy Poffin,グッズ,n/a
+5,ごんさくよねきち,1118.9,85055126,1097,3,夜のタンカ,Night Stretcher,グッズ,n/a
+5,ごんさくよねきち,1118.9,85055126,1139,1,エネルギーリサイクル,Energy Recycler,グッズ,n/a
+5,ごんさくよねきち,1118.9,85055126,1152,3,ポケパッド,Poké Pad,グッズ,n/a
+5,ごんさくよねきち,1118.9,85055126,1159,1,ヒーローマント,Hero’s Cape,ポケモンのどうぐ,ACE SPEC
+5,ごんさくよねきち,1118.9,85055126,1197,3,クセロシキのたくらみ,Xerosic’s Machinations,サポート,n/a
+5,ごんさくよねきち,1118.9,85055126,1227,4,リーリエの決心,Lillie's Determination,サポート,n/a
+5,ごんさくよねきち,1118.9,85055126,1231,4,ヒカリ,Dawn,サポート,n/a
+5,ごんさくよねきち,1118.9,85055126,1259,2,スパイクタウンジム,Spikemuth Gym,スタジアム,n/a
+6,Michael Long,1113.6,85054054,5,2,基本【超】エネルギー,Basic {P} Energy,基本エネルギー,n/a
+6,Michael Long,1113.6,85054054,13,1,リッチエネルギー,Enriching Energy,特殊エネルギー,ACE SPEC
+6,Michael Long,1113.6,85054054,19,4,テレパス【超】エネルギー,Telepath Psychic Energy,特殊エネルギー,n/a
+6,Michael Long,1113.6,85054054,66,3,ノココッチ,Dudunsparce,ポケモン/1進化,n/a
+6,Michael Long,1113.6,85054054,140,1,キチキギスex,Fezandipiti ex,ポケモン/たね,ex
+6,Michael Long,1113.6,85054054,305,3,ノコッチ,Dunsparce,ポケモン/たね,n/a
+6,Michael Long,1113.6,85054054,343,1,シェイミ,Shaymin,ポケモン/たね,n/a
+6,Michael Long,1113.6,85054054,741,4,ケーシィ,Abra,ポケモン/たね,n/a
+6,Michael Long,1113.6,85054054,742,4,ユンゲラー,Kadabra,ポケモン/1進化,n/a
+6,Michael Long,1113.6,85054054,743,3,フーディン,Alakazam,ポケモン/2進化,n/a
+6,Michael Long,1113.6,85054054,1079,3,ふしぎなアメ,Rare Candy,グッズ,n/a
+6,Michael Long,1113.6,85054054,1081,3,改造ハンマー,Enhanced Hammer,グッズ,n/a
+6,Michael Long,1113.6,85054054,1086,4,なかよしポフィン,Buddy-Buddy Poffin,グッズ,n/a
+6,Michael Long,1113.6,85054054,1097,2,夜のタンカ,Night Stretcher,グッズ,n/a
+6,Michael Long,1113.6,85054054,1121,1,ハイパーボール,Ultra Ball,グッズ,n/a
+6,Michael Long,1113.6,85054054,1129,1,せいなるはい,Sacred Ash,グッズ,n/a
+6,Michael Long,1113.6,85054054,1146,1,ワンダーパッチ,Wondrous Patch,グッズ,n/a
+6,Michael Long,1113.6,85054054,1152,4,ポケパッド,Poké Pad,グッズ,n/a
+6,Michael Long,1113.6,85054054,1182,2,ボスの指令,Boss’s Orders,サポート,n/a
+6,Michael Long,1113.6,85054054,1184,1,スイレンのお世話,Lana’s Aid,サポート,n/a
+6,Michael Long,1113.6,85054054,1186,1,ビワ,Eri,サポート,n/a
+6,Michael Long,1113.6,85054054,1197,1,クセロシキのたくらみ,Xerosic’s Machinations,サポート,n/a
+6,Michael Long,1113.6,85054054,1225,4,トウコ,Hilda,サポート,n/a
+6,Michael Long,1113.6,85054054,1231,4,ヒカリ,Dawn,サポート,n/a
+6,Michael Long,1113.6,85054054,1264,2,バトルコロシアム,Battle Cage,スタジアム,n/a
+7,THIRD PTCG Club,1108.9,85055870,1,3,基本【草】エネルギー,Basic {G} Energy,基本エネルギー,n/a
+7,THIRD PTCG Club,1108.9,85055870,3,1,基本【水】エネルギー,Basic {W} Energy,基本エネルギー,n/a
+7,THIRD PTCG Club,1108.9,85055870,6,1,基本【闘】エネルギー,Basic {F} Energy,基本エネルギー,n/a
+7,THIRD PTCG Club,1108.9,85055870,7,3,基本【悪】エネルギー,Basic {D} Energy,基本エネルギー,n/a
+7,THIRD PTCG Club,1108.9,85055870,16,4,プリズムエネルギー,Prism Energy,特殊エネルギー,n/a
+7,THIRD PTCG Club,1108.9,85055870,18,2,グロウ【草】エネルギー,Grow Grass Energy,特殊エネルギー,n/a
+7,THIRD PTCG Club,1108.9,85055870,112,4,マシマシラ,Munkidori,ポケモン/たね,n/a
+7,THIRD PTCG Club,1108.9,85055870,117,2,オーガポン いしずえのめんex,Cornerstone Mask Ogerpon ex,ポケモン/たね,ex
+7,THIRD PTCG Club,1108.9,85055870,344,4,イシズマイ,Dwebble,ポケモン/たね,n/a
+7,THIRD PTCG Club,1108.9,85055870,345,4,イワパレス,Crustle,ポケモン/1進化,n/a
+7,THIRD PTCG Club,1108.9,85055870,414,2,ロケット団のフリーザー,Team Rocket's Articuno,ポケモン/たね,n/a
+7,THIRD PTCG Club,1108.9,85055870,1086,4,なかよしポフィン,Buddy-Buddy Poffin,グッズ,n/a
+7,THIRD PTCG Club,1108.9,85055870,1120,1,クラッシュハンマー,Crushing Hammer,グッズ,n/a
+7,THIRD PTCG Club,1108.9,85055870,1147,4,ジャンボアイス,Jumbo Ice Cream,グッズ,n/a
+7,THIRD PTCG Club,1108.9,85055870,1152,4,ポケパッド,Poké Pad,グッズ,n/a
+7,THIRD PTCG Club,1108.9,85055870,1159,1,ヒーローマント,Hero’s Cape,ポケモンのどうぐ,ACE SPEC
+7,THIRD PTCG Club,1108.9,85055870,1198,4,アカマツ,Crispin,サポート,n/a
+7,THIRD PTCG Club,1108.9,85055870,1210,4,タケシのスカウト,Brock’s Scouting,サポート,n/a
+7,THIRD PTCG Club,1108.9,85055870,1227,4,リーリエの決心,Lillie's Determination,サポート,n/a
+7,THIRD PTCG Club,1108.9,85055870,1236,4,ガイ,Urbain,サポート,n/a
+8,ShumpeiNomura,1107.8,85054571,8,13,基本【鋼】エネルギー,Basic {M} Energy,基本エネルギー,n/a
+8,ShumpeiNomura,1107.8,85054571,57,2,ジーランス,Relicanth,ポケモン/たね,n/a
+8,ShumpeiNomura,1107.8,85054571,169,4,ジュラルドン,Duraludon,ポケモン/たね,n/a
+8,ShumpeiNomura,1107.8,85054571,190,4,ブリジュラスex,Archaludon ex,ポケモン/1進化,ex
+8,ShumpeiNomura,1107.8,85054571,414,1,ロケット団のフリーザー,Team Rocket's Articuno,ポケモン/たね,n/a
+8,ShumpeiNomura,1107.8,85054571,1097,4,夜のタンカ,Night Stretcher,グッズ,n/a
+8,ShumpeiNomura,1107.8,85054571,1121,4,ハイパーボール,Ultra Ball,グッズ,n/a
+8,ShumpeiNomura,1107.8,85054571,1122,4,ポケギア3.0,Pokégear 3.0,グッズ,n/a
+8,ShumpeiNomura,1107.8,85054571,1152,4,ポケパッド,Poké Pad,グッズ,n/a
+8,ShumpeiNomura,1107.8,85054571,1159,1,ヒーローマント,Hero’s Cape,ポケモンのどうぐ,ACE SPEC
+8,ShumpeiNomura,1107.8,85054571,1182,4,ボスの指令,Boss’s Orders,サポート,n/a
+8,ShumpeiNomura,1107.8,85054571,1192,4,ゼイユ,Carmine,サポート,n/a
+8,ShumpeiNomura,1107.8,85054571,1197,1,クセロシキのたくらみ,Xerosic’s Machinations,サポート,n/a
+8,ShumpeiNomura,1107.8,85054571,1213,2,ジャッジマン,Judge,サポート,n/a
+8,ShumpeiNomura,1107.8,85054571,1227,4,リーリエの決心,Lillie's Determination,サポート,n/a
+8,ShumpeiNomura,1107.8,85054571,1244,4,フルメタルラボ,Full Metal Lab,スタジアム,n/a
+9,nasuo445,1103.8,85056128,6,5,基本【闘】エネルギー,Basic {F} Energy,基本エネルギー,n/a
+9,nasuo445,1103.8,85056128,20,4,ロック【闘】エネルギー,Rock Fighting Energy,特殊エネルギー,n/a
+9,nasuo445,1103.8,85056128,341,4,シロナのロゼリア,Cynthia's Roselia,ポケモン/たね,n/a
+9,nasuo445,1103.8,85056128,342,3,シロナのロズレイド,Cynthia's Roserade,ポケモン/1進化,n/a
+9,nasuo445,1103.8,85056128,379,4,シロナのフカマル,Cynthia's Gible,ポケモン/たね,n/a
+9,nasuo445,1103.8,85056128,380,4,シロナのガバイト,Cynthia's Gabite,ポケモン/1進化,n/a
+9,nasuo445,1103.8,85056128,381,3,シロナのガブリアスex,Cynthia's Garchomp ex,ポケモン/2進化,ex
+9,nasuo445,1103.8,85056128,387,2,シロナのミカルゲ,Cynthia's Spiritomb,ポケモン/たね,n/a
+9,nasuo445,1103.8,85056128,1080,1,アンフェアスタンプ,Unfair Stamp,グッズ,ACE SPEC
+9,nasuo445,1103.8,85056128,1086,4,なかよしポフィン,Buddy-Buddy Poffin,グッズ,n/a
+9,nasuo445,1103.8,85056128,1097,2,夜のタンカ,Night Stretcher,グッズ,n/a
+9,nasuo445,1103.8,85056128,1142,4,ファイトゴング,Fighting Gong,グッズ,n/a
+9,nasuo445,1103.8,85056128,1152,4,ポケパッド,Poké Pad,グッズ,n/a
+9,nasuo445,1103.8,85056128,1173,3,シロナのパワーウエイト,Cynthia's Power Weight,ポケモンのどうぐ,n/a
+9,nasuo445,1103.8,85056128,1182,2,ボスの指令,Boss’s Orders,サポート,n/a
+9,nasuo445,1103.8,85056128,1197,1,クセロシキのたくらみ,Xerosic’s Machinations,サポート,n/a
+9,nasuo445,1103.8,85056128,1203,1,サーファー,Surfer,サポート,n/a
+9,nasuo445,1103.8,85056128,1225,3,トウコ,Hilda,サポート,n/a
+9,nasuo445,1103.8,85056128,1227,4,リーリエの決心,Lillie's Determination,サポート,n/a
+9,nasuo445,1103.8,85056128,1261,2,活力の森,Forest of Vitality,スタジアム,n/a
+10,213tubo,1098.4,85055349,5,2,基本【超】エネルギー,Basic {P} Energy,基本エネルギー,n/a
+10,213tubo,1098.4,85055349,13,1,リッチエネルギー,Enriching Energy,特殊エネルギー,ACE SPEC
+10,213tubo,1098.4,85055349,19,4,テレパス【超】エネルギー,Telepath Psychic Energy,特殊エネルギー,n/a
+10,213tubo,1098.4,85055349,66,2,ノココッチ,Dudunsparce,ポケモン/1進化,n/a
+10,213tubo,1098.4,85055349,140,1,キチキギスex,Fezandipiti ex,ポケモン/たね,ex
+10,213tubo,1098.4,85055349,305,3,ノコッチ,Dunsparce,ポケモン/たね,n/a
+10,213tubo,1098.4,85055349,343,1,シェイミ,Shaymin,ポケモン/たね,n/a
+10,213tubo,1098.4,85055349,741,4,ケーシィ,Abra,ポケモン/たね,n/a
+10,213tubo,1098.4,85055349,742,4,ユンゲラー,Kadabra,ポケモン/1進化,n/a
+10,213tubo,1098.4,85055349,743,4,フーディン,Alakazam,ポケモン/2進化,n/a
+10,213tubo,1098.4,85055349,1079,3,ふしぎなアメ,Rare Candy,グッズ,n/a
+10,213tubo,1098.4,85055349,1081,3,改造ハンマー,Enhanced Hammer,グッズ,n/a
+10,213tubo,1098.4,85055349,1086,4,なかよしポフィン,Buddy-Buddy Poffin,グッズ,n/a
+10,213tubo,1098.4,85055349,1097,1,夜のタンカ,Night Stretcher,グッズ,n/a
+10,213tubo,1098.4,85055349,1129,1,せいなるはい,Sacred Ash,グッズ,n/a
+10,213tubo,1098.4,85055349,1152,4,ポケパッド,Poké Pad,グッズ,n/a
+10,213tubo,1098.4,85055349,1182,3,ボスの指令,Boss’s Orders,サポート,n/a
+10,213tubo,1098.4,85055349,1184,1,スイレンのお世話,Lana’s Aid,サポート,n/a
+10,213tubo,1098.4,85055349,1197,3,クセロシキのたくらみ,Xerosic’s Machinations,サポート,n/a
+10,213tubo,1098.4,85055349,1225,4,トウコ,Hilda,サポート,n/a
+10,213tubo,1098.4,85055349,1231,4,ヒカリ,Dawn,サポート,n/a
+10,213tubo,1098.4,85055349,1266,3,夜の鉱山,Nighttime Mine,スタジアム,n/a
+

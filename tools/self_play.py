@@ -7,22 +7,27 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-
 ROOT = Path(__file__).resolve().parents[1]
-AGENT_DIR = ROOT / "pokemon-tcg-ai-battle" / "sample_submission" / "sample_submission"
+sys.path.insert(0, str(ROOT))
+
+from agent import main
+from agent.strategy import reset_memory
 
 
-def load_agent_modules() -> tuple[Any, Any]:
-    sys.path.insert(0, str(AGENT_DIR))
-    import main  # type: ignore
-    from cg.game import battle_finish, battle_select, battle_start, visualize_data  # type: ignore
+def load_agent_modules(sdk: Path) -> tuple[Any, Any]:
+    sys.path.insert(0, str(sdk.resolve()))
+    from cg.game import (  # type: ignore
+        battle_finish,
+        battle_select,
+        battle_start,
+        visualize_data,
+    )
 
     return main, (battle_start, battle_select, battle_finish, visualize_data)
 
 
 def read_deck() -> list[int]:
-    deck_path = AGENT_DIR / "deck.csv"
-    return [int(line.strip()) for line in deck_path.read_text().splitlines() if line.strip()]
+    return main.read_deck_csv()
 
 
 def current_player(obs: dict[str, Any]) -> int:
@@ -42,7 +47,9 @@ def normalize_visualize(raw: str) -> Any:
         return raw
 
 
-def make_step_entry(obs: dict[str, Any], action: list[int], status: str, reward: int | None, visualize: Any) -> dict[str, Any]:
+def make_step_entry(
+    obs: dict[str, Any], action: list[int], status: str, reward: int | None, visualize: Any
+) -> dict[str, Any]:
     return {
         "action": action,
         "info": {},
@@ -53,18 +60,23 @@ def make_step_entry(obs: dict[str, Any], action: list[int], status: str, reward:
     }
 
 
-def run_self_play(max_steps: int, out_path: Path) -> dict[str, Any]:
-    main, game = load_agent_modules()
+def run_self_play(max_steps: int, out_path: Path, sdk: Path) -> dict[str, Any]:
+    if max_steps <= 0:
+        raise ValueError("max_steps must be positive")
+    main, game = load_agent_modules(sdk)
     battle_start, battle_select, battle_finish, visualize_data = game
 
     deck = read_deck()
     if len(deck) != 60:
         raise ValueError(f"deck must contain 60 cards, got {len(deck)}")
 
+    reset_memory()
     steps: list[list[dict[str, Any]]] = []
     obs, start_data = battle_start(deck, deck)
     if obs is None:
-        raise RuntimeError(f"battle_start failed: errorPlayer={start_data.errorPlayer}, errorType={start_data.errorType}")
+        raise RuntimeError(
+            f"battle_start failed: errorPlayer={start_data.errorPlayer}, errorType={start_data.errorType}"
+        )
 
     try:
         for step_index in range(max_steps):
@@ -75,8 +87,20 @@ def run_self_play(max_steps: int, out_path: Path) -> dict[str, Any]:
             next_obs = battle_select(action)
 
             pair = [
-                make_step_entry(before, action if player == 0 else [], "ACTIVE" if player == 0 else "INACTIVE", 0, visualize),
-                make_step_entry(before, action if player == 1 else [], "ACTIVE" if player == 1 else "INACTIVE", 0, visualize),
+                make_step_entry(
+                    before,
+                    action if player == 0 else [],
+                    "ACTIVE" if player == 0 else "INACTIVE",
+                    0,
+                    visualize,
+                ),
+                make_step_entry(
+                    before,
+                    action if player == 1 else [],
+                    "ACTIVE" if player == 1 else "INACTIVE",
+                    0,
+                    visualize,
+                ),
             ]
             steps.append(pair)
             obs = next_obs
@@ -106,7 +130,7 @@ def run_self_play(max_steps: int, out_path: Path) -> dict[str, Any]:
             "final_observation": obs,
         }
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(payload, ensure_ascii=False))
+        out_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         return payload
     finally:
         battle_finish()
@@ -114,6 +138,9 @@ def run_self_play(max_steps: int, out_path: Path) -> dict[str, Any]:
 
 def main_cli() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--sdk", type=Path, required=True, help="Directory containing the competition cg/ package"
+    )
     parser.add_argument("--max-steps", type=int, default=2000)
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
@@ -122,7 +149,7 @@ def main_cli() -> None:
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         args.out = ROOT / "reports" / f"selfplay_{stamp}.json"
 
-    payload = run_self_play(args.max_steps, args.out)
+    payload = run_self_play(args.max_steps, args.out, args.sdk)
     final = payload["final_observation"].get("current") or {}
     print(f"wrote={args.out}")
     print(f"steps={len(payload['steps'])}")
