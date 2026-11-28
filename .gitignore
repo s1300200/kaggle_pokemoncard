@@ -34,3 +34,13 @@ submissions/
 *.so
 *.dylib
 *.dll
+
+# Third-party SDK copies and reference data stay local.
+cg/
+ptcg_engine/
+Card_ID*.pdf
+*_Card_Data.csv
+
+# Leaderboard participant details and extracted deck research stay local.
+/docs/research/
+top_ranker_decks_*

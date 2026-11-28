@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-# Deck reference: Yushin Ito / bono / 213tubo; see docs/research/.
+# Deck informed by leaderboard replay research; reference notes are kept locally.
 # Numeric enum values follow the competition cg.api SDK.
 
 
